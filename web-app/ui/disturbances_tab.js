@@ -35,7 +35,7 @@ const DISTURBANCES_TAB = {
                     },
                     title: {
                         display: true,
-                        text: 'Внешние возмущения Fak1–Fak6'
+                        text: 'Внешние возмущения Fak₁–Fak₆'
                     }
                 },
                 scales: {
@@ -64,7 +64,7 @@ const DISTURBANCES_TAB = {
         const nPoints = 100;
         const step = (tEnd - tStart) / (nPoints - 1);
         const functions = DISTURBANCES.getAll();
-        const names = ['Fak1', 'Fak2', 'Fak3', 'Fak4', 'Fak5', 'Fak6'];
+        const names = functions.map((_, index) => formatIndexedName('Fak' + (index + 1)));
 
         const labels = [];
         const series = names.map(() => []);

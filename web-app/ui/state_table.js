@@ -205,7 +205,7 @@ const STATE_TABLE = {
         return new Chart(canvas.getContext('2d'), {
             type: 'radar',
             data: {
-                labels: VARIABLES.map(variable => variable.name),
+                labels: VARIABLE_NAMES.map(formatIndexedName),
                 datasets: [
                     {
                         label: 'Состояние',
@@ -271,8 +271,8 @@ const STATE_TABLE = {
                     angleLines: { color: 'rgba(0, 0, 0, 0.08)' },
                     grid: { color: 'rgba(0, 0, 0, 0.08)' },
                     pointLabels: {
-                        color: '#495057',
-                        font: { size: 9 }
+                        color: '#212529',
+                        font: { size: 16, weight: 'bold' }
                     },
                     ticks: {
                         backdropColor: 'rgba(255, 255, 255, 0.75)',

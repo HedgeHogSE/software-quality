@@ -157,3 +157,8 @@ const VARIABLES = [
 
 /** Имена переменных в порядке вектора состояния: ['u5', 'u24', ..., 'u125']. */
 const VARIABLE_NAMES = VARIABLES.map(variable => variable.name);
+
+/** Нижние индексы для текстовых подписей, включая <option> и canvas Chart.js. */
+function formatIndexedName(name) {
+    return name.replace(/\d/g, digit => '₀₁₂₃₄₅₆₇₈₉'[digit]);
+}

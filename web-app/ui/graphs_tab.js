@@ -148,7 +148,7 @@ const GRAPHS_TAB = {
         VARIABLES.forEach((variable, index) => {
             const option = document.createElement('option');
             option.value = String(index);
-            option.textContent = `${variable.name} — ${variable.short}`;
+            option.textContent = `${formatIndexedName(variable.name)} — ${variable.short}`;
             option.title = variable.description;
             select.appendChild(option);
         });
@@ -260,7 +260,7 @@ const GRAPHS_TAB = {
             const variable = VARIABLES[varIndex];
             const style = this.getSeriesStyle(colorIndex);
             return {
-                label: variable ? variable.name : `u[${varIndex}]`,
+                label: formatIndexedName(variable ? variable.name : `u${varIndex}`),
                 data: data,
                 borderColor: style.color,
                 borderDash: style.dash,

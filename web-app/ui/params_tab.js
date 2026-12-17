@@ -42,7 +42,7 @@ const PARAMS_TAB = {
             const variable = VARIABLES[i];
             const row = document.createElement('tr');
             row.innerHTML = `
-                <td><strong>${variable.name}</strong></td>
+                <td><strong>${formatIndexedName(variable.name)}</strong></td>
                 <td>${variable.description}</td>
                 <td><input type="number" class="form-control param-input" data-index="${i}" value="${values[i].toFixed(4)}" min="0" max="${maxVals[i]}" step="0.01"></td>
                 <td><input type="number" class="form-control max-input" data-index="${i}" value="${maxVals[i].toFixed(2)}" min="0" max="1" step="0.01" readonly></td>
@@ -124,7 +124,7 @@ const PARAMS_TAB = {
             resetButton.type = 'button';
             resetButton.className = 'btn btn-sm btn-outline-secondary';
             resetButton.textContent = '↺';
-            resetButton.title = 'Сбросить f' + n;
+            resetButton.title = 'Сбросить ' + formatIndexedName('f' + n);
             resetButton.addEventListener('click', () => {
                 FUNCTIONS.reset(n);
                 this.renderFunctions();
